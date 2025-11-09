@@ -1,0 +1,68 @@
+# System Backup Scheduler Configuration
+# Copy this file to config.yaml and customize for your needs
+
+backup:
+  # Source directory to backup (required)
+  source_path: /path/to/your/files
+
+  # Destination directory where backups will be stored
+  destination_path: ./backups
+
+  # Compression format: zip or tar
+  compression_format: zip
+
+  # Backup type: full or incremental
+  # full - backs up all files every time
+  # incremental - only backs up files that have changed since last backup
+  backup_type: full
+
+schedule:
+  # Enable or disable scheduled backups
+  enabled: false
+
+  # Frequency: hourly, daily, weekly, or monthly
+  frequency: daily
+
+  # Time to run backup (HH:MM format, 24-hour)
+  time: "02:00"
+
+  # For weekly backups, specify day (monday, tuesday, etc.)
+  # day: monday
+
+  # For monthly backups, specify day of month (1-31)
+  # day: 1
+
+filters:
+  # Include only these file patterns (leave empty to include all)
+  # Examples: ['*.txt', '*.pdf', '*.docx']
+  include_patterns: []
+
+  # Exclude these file patterns
+  # Common exclusions: temporary files, caches, system files
+  exclude_patterns:
+    - "*.tmp"
+    - "*.cache"
+    - "*.log"
+    - "__pycache__"
+    - ".git"
+    - ".svn"
+    - "node_modules"
+    - ".DS_Store"
+    - "Thumbs.db"
+
+logging:
+  # Enable or disable logging
+  enabled: true
+
+  # Path to log file
+  log_file: ./logs/backup.log
+
+  # Path to backup report file
+  report_file: ./logs/backup_report.txt
+
+retention:
+  # Number of full backups to keep (older ones will need manual cleanup)
+  keep_full_backups: 5
+
+  # Number of incremental backups to keep
+  keep_incremental_backups: 20
